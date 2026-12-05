@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: f000f0614a53a6644ad592b69959acb8
   - enabled: 1
+    path: Assets/Scenes/OutdoorView.unity
+    guid: e0d573e11d5b0264cb805df6dfce5c95
+  - enabled: 1
     path: Assets/Scenes/PokeCreator.unity
     guid: bac89a6c30fcc6e44bd06f71ae6dccba
   - enabled: 1
