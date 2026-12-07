@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PokeInteraction.unity
     guid: bb62572e7e174234a86c5e939b8cc193
+  - enabled: 1
+    path: Assets/Scenes/FocusSession.unity
+    guid: 30b2c1ac0b8087340add869914588cb7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

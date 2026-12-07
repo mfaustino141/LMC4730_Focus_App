@@ -17,10 +17,12 @@ public class WheelPicker : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     [SerializeField] TMP_Text itemPrefab;
     [SerializeField] int minValue = 0;
     [SerializeField] int maxValue = 23;
+    [SerializeField] int defaultValue = 0;
     [SerializeField] string format = "00";
 
     [Header("Look & feel")]
     [SerializeField] float itemHeight = 60f;
+    [SerializeField] float fontSize = 32f;
     [SerializeField] float snapSpeed = 12f;
     [SerializeField] float snapVelocityThreshold = 60f;
     [SerializeField] Color selectedColor = Color.white;
@@ -50,7 +52,10 @@ public class WheelPicker : MonoBehaviour, IBeginDragHandler, IEndDragHandler
     void Start()
     {
         Build();
-        SetIndex(pendingIndex >= 0 ? pendingIndex : 0, instant: true);
+        int startIndex = pendingIndex >= 0
+            ? pendingIndex
+            : Mathf.Clamp(defaultValue, minValue, maxValue) - minValue;
+        SetIndex(startIndex, instant: true);
     }
 
     void Build()
@@ -66,6 +71,7 @@ public class WheelPicker : MonoBehaviour, IBeginDragHandler, IEndDragHandler
             TMP_Text t = Instantiate(itemPrefab, content);
             t.text = (minValue + i).ToString(format);
             t.alignment = TextAlignmentOptions.Center;
+            t.fontSize = fontSize;
 
             RectTransform rt = t.rectTransform;
             rt.anchorMin = new Vector2(0f, 1f);
