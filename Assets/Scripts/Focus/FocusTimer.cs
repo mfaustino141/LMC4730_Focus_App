@@ -47,16 +47,38 @@ public class FocusTimer : MonoBehaviour
             : $"{m:00}:{s:00}";
     }
 
+    /// <summary>Whole seconds the timer has counted down so far.</summary>
+    private int GetElapsedSeconds()
+    {
+        double remaining = Math.Max(0, (endTimeUtc - DateTime.UtcNow).TotalSeconds);
+        double elapsed = FocusSession.DurationSeconds - remaining;
+        return Mathf.Clamp((int)elapsed, 0, FocusSession.DurationSeconds);
+    }
+
     private void Complete()
     {
+        if (finished) return;
         finished = true;
+
+        int apricorns = FocusSession.CalculateCompletionApricorns();
+        CurrencyManager.AddApricorns(apricorns);
+        CurrencyManager.LastSessionApricorns = apricorns;
+        CurrencyManager.GrantSitrusBerries(FocusSession.CalculateSitrusBerries());
+
         SceneManager.LoadScene(FocusSession.CompleteScene);
     }
 
     // Hook this up to the "End Early" button
     public void EndEarly()
     {
+        if (finished) return;
         finished = true;
+
+        int apricorns = FocusSession.CalculateApricorns(GetElapsedSeconds());
+        CurrencyManager.AddApricorns(apricorns);
+        CurrencyManager.LastSessionApricorns = apricorns;
+        CurrencyManager.ClearSitrusBerries(); // no berries for quitting early
+
         SceneManager.LoadScene(FocusSession.MainScene);
     }
 
