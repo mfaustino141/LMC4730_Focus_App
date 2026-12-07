@@ -369,6 +369,8 @@ MonoBehaviour:
   hoursWheel: {fileID: 1004788788}
   minutesWheel: {fileID: 92150725}
   errorText: {fileID: 657593302}
+  errorVisibleTime: 1
+  errorFadeTime: 0.6
 --- !u!1 &547441102
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,8 +438,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 433408267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.1414209}
-  m_AnchorMax: {x: 0.5, y: 0.1414209}
+  m_AnchorMin: {x: 0.5, y: 0.175962}
+  m_AnchorMax: {x: 0.5, y: 0.175962}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 240.73, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -496,7 +498,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
