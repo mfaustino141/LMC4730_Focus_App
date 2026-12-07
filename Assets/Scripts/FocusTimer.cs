@@ -59,4 +59,13 @@ public class FocusTimer : MonoBehaviour
         finished = true;
         SceneManager.LoadScene(FocusSession.MainScene);
     }
+
+    public void SkipToFiveSeconds()
+    {
+        DateTime fiveSecondsFromNow = DateTime.UtcNow.AddSeconds(5);
+
+        // Only ever shorten the timer, never extend it
+        if (fiveSecondsFromNow < endTimeUtc)
+            endTimeUtc = fiveSecondsFromNow;
+    }
 }

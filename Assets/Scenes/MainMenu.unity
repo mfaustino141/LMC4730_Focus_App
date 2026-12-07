@@ -541,7 +541,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Pok\xE9mon Focus"
+  m_text: Pokemon Focus
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6c51cdd5ccfd796418a398d8c44f5553, type: 2}
   m_sharedMaterial: {fileID: 3448045748759561489, guid: 6c51cdd5ccfd796418a398d8c44f5553, type: 2}
