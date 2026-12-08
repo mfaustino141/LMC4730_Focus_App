@@ -2174,10 +2174,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3558842792337192691, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
-      propertyPath: defaultShape
-      value: 
-      objectReference: {fileID: 898547679}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2223,11 +2219,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 570fc96c5be959f4e986f70e9c6ddc24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreatureCustomizer
---- !u!1 &898547679 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4466799588616757228, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
-  m_PrefabInstance: {fileID: 898547675}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &898547680
 MonoBehaviour:
   m_ObjectHideFlags: 0
