@@ -96,4 +96,13 @@ public class CreatureCustomizationUI : MonoBehaviour
         // Refresh the panel to update the highlight.
         ShowCategory(selectedCategory);
     }
+
+    // Rebuilds the open category so the highlight matches the current selection.
+    public void RefreshCurrentCategory()
+    {
+        if (selectedCategory >= 0)
+        {
+            ShowCategory(selectedCategory);
+        }
+    }
 }

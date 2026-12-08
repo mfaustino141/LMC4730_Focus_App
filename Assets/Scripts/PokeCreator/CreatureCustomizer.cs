@@ -7,7 +7,7 @@ public class CreaturePartSlot
 
     public Transform attachmentPoint;
 
-    public GameObject[] options;
+    public GameObject[] options;public GameObject defaultSphere;
 
     [HideInInspector]
     public int currentIndex = 0;
@@ -20,47 +20,27 @@ public class CreatureCustomizer : MonoBehaviour
 {
     public bool isInitializing = true;
     public CreaturePartSlot[] partSlots;
+    public CreatureCustomizer2D preview2D;
+    public GameObject defaultShape;
 
-    //private void Start()
-    //{
-    //    Debug.Log("----- LOADING CREATURE CONFIGURATION -----");
+    private void ApplyEditedState()
+    {
+        // No shape assigned: leave the parts alone.
+        if (defaultShape == null)
+            return;
 
-    //    if (CreatureSession.CurrentCreature == null)
-    //    {
-    //        Debug.LogError("CurrentCreature is NULL!");
-    //    }
-    //    else
-    //    {
-    //        for (int i = 0; i < CreatureSession.CurrentCreature.partIndices.Length; i++)
-    //        {
-    //            Debug.Log(
-    //                "Loading slot " + i + ": " +
-    //                CreatureSession.CurrentCreature.partIndices[i]
-    //            );
-    //        }
-    //    }
-    //    // old Start
-    //    //// Load the first option for every body part.
-    //    //for (int i = 0; i < partSlots.Length; i++)
-    //    //{
-    //    //    ChangePart(i, 0);
-    //    //}
+        bool edited = CreatureSession.CurrentCreature != null &&
+                      CreatureSession.CurrentCreature.hasBeenEdited;
 
-    //    for (int i = 0; i < partSlots.Length; i++)
-    //    {
-    //        int savedIndex = 0;
+        defaultShape.SetActive(!edited);
 
-    //        // Check whether a saved creature exists.
-    //        if (CreatureSession.CurrentCreature != null &&
-    //            CreatureSession.CurrentCreature.partIndices != null &&
-    //            i < CreatureSession.CurrentCreature.partIndices.Length)
-    //        {
-    //            savedIndex = CreatureSession.CurrentCreature.partIndices[i];
-    //        }
-
-    //        SelectPart(i, savedIndex);
-    //    }
-    //}
+        // Hide or show the attachment points (and the parts under them).
+        foreach (CreaturePartSlot slot in partSlots)
+        {
+            if (slot.attachmentPoint != null)
+                slot.attachmentPoint.gameObject.SetActive(edited);
+        }
+    }
 
     public void Start()
     {
@@ -86,6 +66,8 @@ public class CreatureCustomizer : MonoBehaviour
 
             SelectPart(i, savedIndex);
         }
+
+        ApplyEditedState();
 
         isInitializing = false;
     }
@@ -123,8 +105,6 @@ public class CreatureCustomizer : MonoBehaviour
 
         // Align the prefab with its attachment point.
         slot.currentInstance.transform.localPosition = Vector3.zero;
-        //slot.currentInstance.transform.localRotation = Quaternion.identity;
-        //slot.currentInstance.transform.localScale = Vector3.one;
     }
     public void SelectPart(int slotIndex, int optionIndex)
     {
@@ -172,10 +152,16 @@ public class CreatureCustomizer : MonoBehaviour
         slot.currentInstance.transform.localPosition = Vector3.zero;
         //slot.currentInstance.transform.localRotation = Quaternion.identity;
 
-        //SaveCurrentConfiguration();
         if (!isInitializing)
         {
             SaveCurrentConfiguration();
+            CreatureSession.CurrentCreature.hasBeenEdited = true;
+            ApplyEditedState();
+
+            if (preview2D != null)
+            {
+                preview2D.Refresh();
+            }
         }
     }
     public void SaveCurrentConfiguration()
@@ -209,6 +195,40 @@ public class CreatureCustomizer : MonoBehaviour
         //        "Saved slot " + i + ": " +
         //        CreatureSession.CurrentCreature.partIndices[i]
         //    );
+        //}
+    }
+    public void ResetToDefault()
+    {
+        // Rebuild every slot at option 0 without marking the creature as edited.
+        isInitializing = true;
+
+        for (int i = 0; i < partSlots.Length; i++)
+        {
+            SelectPart(i, 0);
+        }
+
+        isInitializing = false;
+
+        // SelectPart skips saving while initializing, so save the zeros now.
+        SaveCurrentConfiguration();
+
+        // Mark it unedited again, then swap the sphere back in.
+        CreatureSession.CurrentCreature.hasBeenEdited = false;
+        ApplyEditedState();
+
+        // Update the 2D previews (default image for unedited creatures).
+        if (preview2D != null)
+        {
+            preview2D.Refresh();
+        }
+
+        //if (previewViews != null)
+        //{
+        //    foreach (CreaturePreviewView view in previewViews)
+        //    {
+        //        if (view != null)
+        //            view.Show(CreatureSession.CurrentCreature);
+        //    }
         //}
     }
 }
