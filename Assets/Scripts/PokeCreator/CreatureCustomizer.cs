@@ -20,47 +20,7 @@ public class CreatureCustomizer : MonoBehaviour
 {
     public bool isInitializing = true;
     public CreaturePartSlot[] partSlots;
-
-    //private void Start()
-    //{
-    //    Debug.Log("----- LOADING CREATURE CONFIGURATION -----");
-
-    //    if (CreatureSession.CurrentCreature == null)
-    //    {
-    //        Debug.LogError("CurrentCreature is NULL!");
-    //    }
-    //    else
-    //    {
-    //        for (int i = 0; i < CreatureSession.CurrentCreature.partIndices.Length; i++)
-    //        {
-    //            Debug.Log(
-    //                "Loading slot " + i + ": " +
-    //                CreatureSession.CurrentCreature.partIndices[i]
-    //            );
-    //        }
-    //    }
-    //    // old Start
-    //    //// Load the first option for every body part.
-    //    //for (int i = 0; i < partSlots.Length; i++)
-    //    //{
-    //    //    ChangePart(i, 0);
-    //    //}
-
-    //    for (int i = 0; i < partSlots.Length; i++)
-    //    {
-    //        int savedIndex = 0;
-
-    //        // Check whether a saved creature exists.
-    //        if (CreatureSession.CurrentCreature != null &&
-    //            CreatureSession.CurrentCreature.partIndices != null &&
-    //            i < CreatureSession.CurrentCreature.partIndices.Length)
-    //        {
-    //            savedIndex = CreatureSession.CurrentCreature.partIndices[i];
-    //        }
-
-    //        SelectPart(i, savedIndex);
-    //    }
-    //}
+    public CreatureCustomizer2D preview2D;
 
     public void Start()
     {
@@ -176,6 +136,11 @@ public class CreatureCustomizer : MonoBehaviour
         if (!isInitializing)
         {
             SaveCurrentConfiguration();
+
+            if (preview2D != null)
+            {
+                preview2D.Refresh();
+            }
         }
     }
     public void SaveCurrentConfiguration()
