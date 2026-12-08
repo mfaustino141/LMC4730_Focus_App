@@ -4,19 +4,36 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Attach to an object in the timer scene. Assign the countdown text and
-/// hook the "End Early" button's OnClick to EndEarly().
+/// Attach to an object in the timer scene. Assign the countdown text and the
+/// popup references, then hook the buttons' OnClick events:
+///   End Early button  -> EndEarly()
+///   Skip (debug)      -> SkipToFiveSeconds()
+///   Popup's Continue  -> ContinueFromPopup()
 /// Uses real clock time so it stays accurate if the app is backgrounded.
 /// </summary>
 public class FocusTimer : MonoBehaviour
 {
+    [Header("Timer")]
     [SerializeField] private TMP_Text countdownText;
+
+    [Header("Result Popup")]
+    [SerializeField] private GameObject resultPopup;
+    [SerializeField] private TMP_Text popupMessageText;
+    [SerializeField] private TMP_Text popupApricornsText;
+    [SerializeField] private TMP_Text popupBerriesText; // can be left empty; hidden on early end
+
+    [Header("End Early Confirmation")]
+    [SerializeField] private GameObject confirmEndPopup;
+    [SerializeField] private TMP_Text confirmApricornsText;
 
     private DateTime endTimeUtc;
     private bool finished;
+    private string sceneAfterPopup;
 
     private void Start()
     {
+        resultPopup.SetActive(false);
+        confirmEndPopup.SetActive(false);
         endTimeUtc = DateTime.UtcNow.AddSeconds(FocusSession.DurationSeconds);
         UpdateDisplay(FocusSession.DurationSeconds);
     }
@@ -59,31 +76,86 @@ public class FocusTimer : MonoBehaviour
     {
         if (finished) return;
         finished = true;
+        confirmEndPopup.SetActive(false); // timer finished while the confirm popup was open
+        UpdateDisplay(0);
 
         int apricorns = FocusSession.CalculateCompletionApricorns();
+        int berries = FocusSession.CalculateSitrusBerries();
+
         CurrencyManager.AddApricorns(apricorns);
         CurrencyManager.LastSessionApricorns = apricorns;
-        CurrencyManager.GrantSitrusBerries(FocusSession.CalculateSitrusBerries());
+        CurrencyManager.GrantSitrusBerries(berries);
 
-        SceneManager.LoadScene(FocusSession.CompleteScene);
+        ShowPopup(
+            "Great job!",
+            apricorns,
+            berries,
+            FocusSession.CompleteScene);
     }
 
     // Hook this up to the "End Early" button
     public void EndEarly()
     {
         if (finished) return;
+
+        if (confirmApricornsText != null)
+            confirmApricornsText.text =
+                $"You've earned {FocusSession.CalculateApricorns(GetElapsedSeconds())} Apricorns so far.";
+
+        confirmEndPopup.SetActive(true);
+    }
+    public void CancelEndEarly()
+    {
+        confirmEndPopup.SetActive(false);
+    }
+
+    // Hook to the confirm popup's "Yes, end session" button
+    public void ConfirmEndEarly()
+    {
+        if (finished) return;
         finished = true;
+        confirmEndPopup.SetActive(false);
 
         int apricorns = FocusSession.CalculateApricorns(GetElapsedSeconds());
+
         CurrencyManager.AddApricorns(apricorns);
         CurrencyManager.LastSessionApricorns = apricorns;
         CurrencyManager.ClearSitrusBerries(); // no berries for quitting early
 
-        SceneManager.LoadScene(FocusSession.MainScene);
+        ShowPopup(
+            "Nice effort!",
+            apricorns,
+            -1, // -1 = don't show berries
+            FocusSession.MainScene);
+    }
+
+    private void ShowPopup(string message, int apricorns, int berries, string nextScene)
+    {
+        sceneAfterPopup = nextScene;
+
+        popupMessageText.text = message;
+        popupApricornsText.text = $"+{apricorns} Apricorns";
+
+        if (popupBerriesText != null)
+        {
+            bool showBerries = berries >= 0;
+            popupBerriesText.gameObject.SetActive(showBerries);
+            if (showBerries)
+                popupBerriesText.text = $"+{berries} Sitrus Berries";
+        }
+
+        resultPopup.SetActive(true);
+    }
+
+    public void ContinueFromPopup()
+    {
+        SceneManager.LoadScene(sceneAfterPopup);
     }
 
     public void SkipToFiveSeconds()
     {
+        if (finished) return;
+
         DateTime fiveSecondsFromNow = DateTime.UtcNow.AddSeconds(5);
 
         // Only ever shorten the timer, never extend it
