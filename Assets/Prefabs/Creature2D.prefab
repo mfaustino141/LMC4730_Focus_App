@@ -79,6 +79,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5396681298545690738}
+  - component: {fileID: 759280142634281625}
   m_Layer: 5
   m_Name: Creature2D
   m_TagString: Untagged
@@ -106,6 +107,61 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &759280142634281625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576307643705467278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6fd05f00a8d296458baee32e19a18e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureCustomizer2D
+  partSlots:
+  - partName: Head
+    attachmentPoint: {fileID: 300288627374235142}
+    options:
+    - {fileID: 5184654475063094488, guid: b3fcae0f966dc9d4786efa7a1af8b41d, type: 3}
+    - {fileID: 5065244176944680383, guid: 8b8b11ab568d89b41b804d55518cc219, type: 3}
+    currentInstance: {fileID: 0}
+  - partName: Torso
+    attachmentPoint: {fileID: 1287095528857946963}
+    options:
+    - {fileID: 2107021883479773971, guid: 4bfe437e9f4e7d24f8938a097455cce9, type: 3}
+    - {fileID: 7393099559363130193, guid: 15d10901385e9c8418a116de9cdd66de, type: 3}
+    currentInstance: {fileID: 0}
+  - partName: Left Arm
+    attachmentPoint: {fileID: 6795723403500732967}
+    options:
+    - {fileID: 6447005266747536166, guid: c37551c96e480484d925384539160ed9, type: 3}
+    - {fileID: 2302072709372955238, guid: 9af89e05477a1b845bbc7d42438a75c7, type: 3}
+    currentInstance: {fileID: 0}
+  - partName: Right Arm
+    attachmentPoint: {fileID: 6823412875587729744}
+    options:
+    - {fileID: 1793787842056693596, guid: 5142f2308923a85419f19ac3df93e91f, type: 3}
+    - {fileID: 8934605502514953448, guid: c756c5e5f5172dd4ba54ae15e3df763e, type: 3}
+    currentInstance: {fileID: 0}
+  - partName: Left Leg
+    attachmentPoint: {fileID: 6690343673653473034}
+    options:
+    - {fileID: 172530650137381340, guid: 6f47a3163387f8e45811cea1a9507374, type: 3}
+    - {fileID: 8783268003309321869, guid: 95e2b92832f6c3748bf5e28d82322fd9, type: 3}
+    currentInstance: {fileID: 0}
+  - partName: Right Leg
+    attachmentPoint: {fileID: 6999248494240181693}
+    options:
+    - {fileID: 6194017089966286802, guid: e3393ea3c86f4924c9429eff8b78cce9, type: 3}
+    - {fileID: 5661895749446422501, guid: 672da45f62e47744ba5907f55a649896, type: 3}
+    currentInstance: {fileID: 0}
+  - partName: Tail
+    attachmentPoint: {fileID: 3660398762044119270}
+    options:
+    - {fileID: 6242370322370239139, guid: d5afe3c09194f8843875fb8cbd82e166, type: 3}
+    - {fileID: 2160423022402657538, guid: bf42b8f111a83b24596cac4a99a228d1, type: 3}
+    currentInstance: {fileID: 0}
 --- !u!1 &5648102454815477966
 GameObject:
   m_ObjectHideFlags: 0

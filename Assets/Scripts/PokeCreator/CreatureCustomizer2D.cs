@@ -76,7 +76,7 @@ public class CreatureCustomizer2D : MonoBehaviour
         else
             t.localPosition = Vector3.zero;
 
-        t.localRotation = Quaternion.identity;
+        //t.localRotation = Quaternion.identity;
         t.localScale = Vector3.one;
     }
 }
