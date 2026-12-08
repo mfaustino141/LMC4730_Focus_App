@@ -7,7 +7,7 @@ public class CreaturePartSlot
 
     public Transform attachmentPoint;
 
-    public GameObject[] options;
+    public GameObject[] options;public GameObject defaultSphere;
 
     [HideInInspector]
     public int currentIndex = 0;
@@ -21,6 +21,27 @@ public class CreatureCustomizer : MonoBehaviour
     public bool isInitializing = true;
     public CreaturePartSlot[] partSlots;
     public CreatureCustomizer2D preview2D;
+    public GameObject defaultShape;
+
+
+    private void ApplyEditedState()
+    {
+        // No shape assigned: leave the parts alone.
+        if (defaultShape == null)
+            return;
+
+        bool edited = CreatureSession.CurrentCreature != null &&
+                      CreatureSession.CurrentCreature.hasBeenEdited;
+
+        defaultShape.SetActive(!edited);
+
+        // Hide or show the attachment points (and the parts under them).
+        foreach (CreaturePartSlot slot in partSlots)
+        {
+            if (slot.attachmentPoint != null)
+                slot.attachmentPoint.gameObject.SetActive(edited);
+        }
+    }
 
     public void Start()
     {
@@ -46,6 +67,8 @@ public class CreatureCustomizer : MonoBehaviour
 
             SelectPart(i, savedIndex);
         }
+
+        ApplyEditedState();
 
         isInitializing = false;
     }
@@ -137,6 +160,7 @@ public class CreatureCustomizer : MonoBehaviour
         {
             SaveCurrentConfiguration();
             CreatureSession.CurrentCreature.hasBeenEdited = true;
+            ApplyEditedState();
 
             if (preview2D != null)
             {
