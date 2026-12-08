@@ -70,6 +70,81 @@ RectTransform:
   m_AnchoredPosition: {x: -2, y: -4.4}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &2434000157758387782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2642444126282289984}
+  - component: {fileID: 2806451143825922604}
+  - component: {fileID: 5272967551715477499}
+  m_Layer: 5
+  m_Name: DefaultImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2642444126282289984
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2434000157758387782}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.56, y: 0.56, z: 0.56}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 7562819848990347553}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2806451143825922604
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2434000157758387782}
+  m_CullTransparentMesh: 1
+--- !u!114 &5272967551715477499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2434000157758387782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &4576307643705467278
 GameObject:
   m_ObjectHideFlags: 0
@@ -80,6 +155,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5396681298545690738}
   - component: {fileID: 759280142634281625}
+  - component: {fileID: 5671322718016496088}
+  - component: {fileID: 1702063828813606893}
   m_Layer: 5
   m_Name: Creature2D
   m_TagString: Untagged
@@ -162,6 +239,50 @@ MonoBehaviour:
     - {fileID: 6242370322370239139, guid: d5afe3c09194f8843875fb8cbd82e166, type: 3}
     - {fileID: 2160423022402657538, guid: bf42b8f111a83b24596cac4a99a228d1, type: 3}
     currentInstance: {fileID: 0}
+  defaultImage: {fileID: 2434000157758387782}
+  buildFromSessionOnStart: 1
+--- !u!114 &5671322718016496088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576307643705467278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f93206941582247a61dfc092903386, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureWander2D
+  moveSpeed: 80
+  wanderArea: {x: 400, y: 200}
+  stoppingDistance: 5
+  minIdleTime: 1.5
+  maxIdleTime: 4
+--- !u!114 &1702063828813606893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576307643705467278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbdad070bf8a9b04fb8b83bfb4dd2919, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAnimation2D
+  wander: {fileID: 5671322718016496088}
+  visualRoot: {fileID: 7562819848990347553}
+  head: {fileID: 300288627374235142}
+  leftArm: {fileID: 6795723403500732967}
+  rightArm: {fileID: 6823412875587729744}
+  leftLeg: {fileID: 6690343673653473034}
+  rightLeg: {fileID: 6999248494240181693}
+  tail: {fileID: 3660398762044119270}
+  legSwingAmount: 25
+  legSwingSpeed: 7
+  bobAmount: 8
+  tailWagAmount: 15
+  headBobAmount: 3
 --- !u!1 &5648102454815477966
 GameObject:
   m_ObjectHideFlags: 0
@@ -337,6 +458,7 @@ RectTransform:
   - {fileID: 6999248494240181693}
   - {fileID: 6823412875587729744}
   - {fileID: 300288627374235142}
+  - {fileID: 2642444126282289984}
   m_Father: {fileID: 5396681298545690738}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

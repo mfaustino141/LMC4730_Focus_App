@@ -136,6 +136,7 @@ public class CreatureCustomizer : MonoBehaviour
         if (!isInitializing)
         {
             SaveCurrentConfiguration();
+            CreatureSession.CurrentCreature.hasBeenEdited = true;
 
             if (preview2D != null)
             {

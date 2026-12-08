@@ -20,29 +20,49 @@ public class CreatureCustomizer2D : MonoBehaviour
     // Must be in the same order as CreatureCustomizer.partSlots.
     public CreaturePartSlot2D[] partSlots;
 
+    // Shown instead of the parts until the creature has been edited.
+    public GameObject defaultImage;
+
+    public bool buildFromSessionOnStart = true;
+
     private void Start()
     {
-        Refresh();
+        if (buildFromSessionOnStart)
+        {
+            Refresh();
+        }
     }
 
-    // Rebuilds every part from the current session data.
     public void Refresh()
     {
-        int[] indices = null;
+        Build(CreatureSession.CurrentCreature);
+    }
+    // Rebuilds every part from the current session data.
+    public void Build(CreatureData data)
+    {
+        bool edited = data != null && data.hasBeenEdited;
 
-        if (CreatureSession.CurrentCreature != null)
+        if (defaultImage != null)
+            defaultImage.SetActive(!edited);
+
+        // Hide or show the anchors (and the parts under them).
+        foreach (CreaturePartSlot2D slot in partSlots)
         {
-            indices = CreatureSession.CurrentCreature.partIndices;
+            if (slot.attachmentPoint != null)
+                slot.attachmentPoint.gameObject.SetActive(edited);
         }
+
+        if (!edited)
+            return;
+
+        int[] indices = data.partIndices;
 
         for (int i = 0; i < partSlots.Length; i++)
         {
             int index = 0;
 
             if (indices != null && i < indices.Length)
-            {
                 index = indices[i];
-            }
 
             BuildSlot(partSlots[i], index);
         }
