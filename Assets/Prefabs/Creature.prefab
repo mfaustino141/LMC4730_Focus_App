@@ -208,6 +208,7 @@ MonoBehaviour:
     currentInstance: {fileID: 0}
   preview2D: {fileID: 0}
   defaultShape: {fileID: 0}
+  previewViews: []
 --- !u!1 &3493155057847921492
 GameObject:
   m_ObjectHideFlags: 0

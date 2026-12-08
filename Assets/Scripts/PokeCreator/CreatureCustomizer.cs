@@ -23,7 +23,6 @@ public class CreatureCustomizer : MonoBehaviour
     public CreatureCustomizer2D preview2D;
     public GameObject defaultShape;
 
-
     private void ApplyEditedState()
     {
         // No shape assigned: leave the parts alone.
