@@ -57,6 +57,14 @@ public class CreatureSelectionPanel : MonoBehaviour
                 label.text = data.creatureName;
                 button.interactable = true;
                 button.onClick.AddListener(() => SelectCreature(slotIndex));
+
+                CreaturePreviewView preview =
+                    slotObject.GetComponentInChildren<CreaturePreviewView>();
+
+                if (preview != null)
+                {
+                    preview.Show(data);
+                }
             }
             else
             {
