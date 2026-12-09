@@ -596,7 +596,7 @@ MonoBehaviour:
   resultPopup: {fileID: 1282830489}
   popupMessageText: {fileID: 1229883744}
   popupApricornsText: {fileID: 1635256361}
-  popupBerriesText: {fileID: 1190474453}
+  popupBerriesText: {fileID: 0}
   confirmEndPopup: {fileID: 1158306576}
   confirmApricornsText: {fileID: 0}
 --- !u!1 &563216364
@@ -1448,7 +1448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1190474452
 RectTransform:
   m_ObjectHideFlags: 0
