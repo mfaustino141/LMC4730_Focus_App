@@ -62,6 +62,9 @@ public class SessionCompleteSequence : MonoBehaviour
     public TMP_Text labelTemplate;
     public float labelFontSize = 32f;
 
+    [Tooltip("Shown in the popup when the player has no new parts to receive.")]
+    public string nothingNewMessage = "Nothing new this time";
+
     [Header("After the popup")]
     public string nextSceneName = "MainScene";
 
@@ -189,8 +192,8 @@ public class SessionCompleteSequence : MonoBehaviour
         // Only parts the player didn't already have.
         List<RewardPart> rewards = newRewards;
 
-        if (rewards == null || rewards.Count == 0 ||
-            popupPanel == null || contentParent == null)
+        // An empty list is fine: the popup shows the "nothing new" message.
+        if (rewards == null || popupPanel == null || contentParent == null)
         {
             Continue();
             return;
@@ -203,8 +206,15 @@ public class SessionCompleteSequence : MonoBehaviour
 
         ClearRows();
 
-        foreach (RewardPart reward in rewards)
-            AddRewardRow(reward);
+        if (rewards.Count == 0)
+        {
+            AddMessageRow(nothingNewMessage);
+        }
+        else
+        {
+            foreach (RewardPart reward in rewards)
+                AddRewardRow(reward);
+        }
 
         // Let the layout calculate, then start scrolled to the top.
         Canvas.ForceUpdateCanvases();
@@ -310,13 +320,38 @@ public class SessionCompleteSequence : MonoBehaviour
         part.transform.localScale = Vector3.one * scale;
 
         // The name label fills the rest of the row, to the right of the part.
-        TMP_Text label = CreateLabel(row.transform);
+        TMP_Text label = CreateLabel(
+            row.transform,
+            partAreaWidth + labelGap,
+            TextAlignmentOptions.MidlineLeft);
+
         label.text = string.IsNullOrEmpty(reward.partName)
             ? reward.partPrefab.name
             : reward.partName;
     }
 
-    private TMP_Text CreateLabel(Transform parent)
+    // A single full-width, centered line of text (used for "nothing new").
+    private void AddMessageRow(string message)
+    {
+        GameObject row = new GameObject("MessageRow", typeof(RectTransform));
+        row.transform.SetParent(contentParent, false);
+        spawnedRows.Add(row);
+
+        LayoutElement le = row.AddComponent<LayoutElement>();
+        le.minHeight = rowHeight;
+        le.preferredHeight = rowHeight;
+        le.flexibleWidth = 1f;
+
+        TMP_Text label = CreateLabel(
+            row.transform,
+            0f,
+            TextAlignmentOptions.Center);
+
+        label.text = message;
+    }
+
+    private TMP_Text CreateLabel(Transform parent, float leftOffset,
+                                 TextAlignmentOptions alignment)
     {
         TMP_Text label;
 
@@ -335,13 +370,13 @@ public class SessionCompleteSequence : MonoBehaviour
             label.textWrappingMode = TextWrappingModes.Normal;
         }
 
-        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.alignment = alignment;
 
         RectTransform lr = label.rectTransform;
         lr.anchorMin = new Vector2(0f, 0f);
         lr.anchorMax = new Vector2(1f, 1f);
         lr.pivot = new Vector2(0.5f, 0.5f);
-        lr.offsetMin = new Vector2(partAreaWidth + labelGap, 0f);
+        lr.offsetMin = new Vector2(leftOffset, 0f);
         lr.offsetMax = Vector2.zero;
 
         return label;
