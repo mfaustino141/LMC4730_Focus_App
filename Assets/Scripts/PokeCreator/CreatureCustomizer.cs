@@ -104,7 +104,7 @@ public class CreatureCustomizer : MonoBehaviour
         );
 
         // Align the prefab with its attachment point.
-        slot.currentInstance.transform.localPosition = Vector3.zero;
+        //slot.currentInstance.transform.localPosition = Vector3.zero;
     }
     public void SelectPart(int slotIndex, int optionIndex)
     {
@@ -149,7 +149,7 @@ public class CreatureCustomizer : MonoBehaviour
         );
 
         // Reset its local transform.
-        slot.currentInstance.transform.localPosition = Vector3.zero;
+        //slot.currentInstance.transform.localPosition = Vector3.zero;
         //slot.currentInstance.transform.localRotation = Quaternion.identity;
 
         if (!isInitializing)
