@@ -2655,6 +2655,14 @@ MonoBehaviour:
       unlockId: Shinx_Tail
     rewardPartPrefab: {fileID: 5184654475063094488, guid: 306c949baf3ba88429879ba380fa8e1c, type: 3}
     rewardPartName: Shinx Head
+  - creatureName: Pikachu
+    wanderPrefab: {fileID: 7576186830637881206, guid: 20e6e82c23db6a641bbd65d30ff92eee, type: 3}
+    rewards:
+    - partPrefab: {fileID: 6242370322370239139, guid: dd8acaae7f54a3e42abae2111f2a4e69, type: 3}
+      partName: Pikachu tail
+      unlockId: Pikachu_Tail
+    rewardPartPrefab: {fileID: 5184654475063094488, guid: 306c949baf3ba88429879ba380fa8e1c, type: 3}
+    rewardPartName: Shinx Head
   creatureParent: {fileID: 1121199888}
   edgeMargin: 60
   wanderSettingsTemplate: {fileID: 5671322718016496088, guid: 977391e9deea341469d85a256f08745e, type: 3}
