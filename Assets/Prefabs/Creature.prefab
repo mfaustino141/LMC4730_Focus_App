@@ -125,6 +125,10 @@ MonoBehaviour:
     - {fileID: 5651903331257236665, guid: 45fb86f0157efc443aaca015b996beeb, type: 3}
     - {fileID: 3706210483457215075, guid: 06ec4a9e1b27ec54898d4e820d345b9f, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Head
     currentIndex: 0
     currentInstance: {fileID: 0}
   - partName: Torso
@@ -134,6 +138,10 @@ MonoBehaviour:
     - {fileID: 3011712466150519799, guid: 48be85ebfabdcb2449773982af19da68, type: 3}
     - {fileID: 597625298992519304, guid: cc004d8d386641a4e9018c7a5cb379f8, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Torso
     currentIndex: 0
     currentInstance: {fileID: 0}
   - partName: Left Arm
@@ -143,6 +151,10 @@ MonoBehaviour:
     - {fileID: 3823513380942138856, guid: c64db2a59d3bf8e4c8a9bb32414db61d, type: 3}
     - {fileID: 3676431127280159507, guid: b7420189be8886b4994a6ee05c610c46, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Front_Leg
     currentIndex: 0
     currentInstance: {fileID: 0}
   - partName: Right Arm
@@ -152,6 +164,10 @@ MonoBehaviour:
     - {fileID: 7650638780056508718, guid: d311949d8f542d94f8b795dd15baccf7, type: 3}
     - {fileID: 3676431127280159507, guid: b7420189be8886b4994a6ee05c610c46, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Front_Leg
     currentIndex: 0
     currentInstance: {fileID: 0}
   - partName: Left Leg
@@ -161,6 +177,10 @@ MonoBehaviour:
     - {fileID: 3117445889265855536, guid: c19e94b17322b3842bf002aeb34325c4, type: 3}
     - {fileID: 4743111687151431687, guid: 64702e9376a32964d9ac9eaba722d443, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Back_Leg
     currentIndex: 0
     currentInstance: {fileID: 0}
   - partName: Right Leg
@@ -170,6 +190,10 @@ MonoBehaviour:
     - {fileID: 6495812493819566228, guid: 3a019bd41fc17f8438ddec0b95ca58fb, type: 3}
     - {fileID: 4743111687151431687, guid: 64702e9376a32964d9ac9eaba722d443, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Back_Leg
     currentIndex: 0
     currentInstance: {fileID: 0}
   - partName: Tail
@@ -179,6 +203,10 @@ MonoBehaviour:
     - {fileID: 1934282368291656246, guid: d057dc3c754460a438439746e8f66dfe, type: 3}
     - {fileID: 188367873089525902, guid: 13990f7923798b14193d54823cff4ae4, type: 3}
     defaultSphere: {fileID: 0}
+    optionIds:
+    - 
+    - 
+    - Shinx_Tail
     currentIndex: 0
     currentInstance: {fileID: 0}
   preview2D: {fileID: 0}

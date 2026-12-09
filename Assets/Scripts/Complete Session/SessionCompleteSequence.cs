@@ -91,6 +91,11 @@ public class SessionCompleteSequence : MonoBehaviour
 
         SpawnVisitor(chosen);
 
+        // This creature has appeared, so its reward parts become available
+        // in the customizer.
+        foreach (RewardPart reward in chosen.GetRewards())
+            PartUnlocks.Unlock(reward.unlockId);
+
         if (buttonDelay > 0f)
             yield return new WaitForSeconds(buttonDelay);
 

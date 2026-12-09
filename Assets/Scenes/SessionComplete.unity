@@ -2641,14 +2641,19 @@ MonoBehaviour:
     rewards:
     - partPrefab: {fileID: 5184654475063094488, guid: 306c949baf3ba88429879ba380fa8e1c, type: 3}
       partName: Shinx head
+      unlockId: Shinx_Head
     - partPrefab: {fileID: 6447005266747536166, guid: fb313eeb6b0ec1742821d0798d57ff41, type: 3}
       partName: Shinx front leg
+      unlockId: Shinx_Front_Leg
     - partPrefab: {fileID: 6194017089966286802, guid: 35ccbc2d6fea359448cc65215748d2d2, type: 3}
       partName: Shinx back leg
+      unlockId: Shinx_Back_Leg
     - partPrefab: {fileID: 2107021883479773971, guid: 3ce7b8d422dc2764e86a63b6f6320eac, type: 3}
       partName: Shinx torso
+      unlockId: Shinx_Torso
     - partPrefab: {fileID: 6242370322370239139, guid: 6853898d01951744ebac9c541a550789, type: 3}
       partName: Shinx tail
+      unlockId: Shinx_Tail
     rewardPartPrefab: {fileID: 5184654475063094488, guid: 306c949baf3ba88429879ba380fa8e1c, type: 3}
     rewardPartName: Shinx Head
   creatureParent: {fileID: 1121199888}

@@ -10,6 +10,9 @@ public class RewardPart
 
     // Optional display name. Falls back to the prefab's name.
     public string partName;
+
+    // Unique ID that unlocks the matching customizer option, e.g. "ears_fox".
+    public string unlockId;
 }
 
 [System.Serializable]

@@ -21,6 +21,7 @@ public class ResetGameData : MonoBehaviour
     {
         CreatureSession.ResetAll();
         CurrencyManager.ResetAll();
+        PartUnlocks.ResetAll();
 
         if (confirmPanel != null)
             confirmPanel.SetActive(false);

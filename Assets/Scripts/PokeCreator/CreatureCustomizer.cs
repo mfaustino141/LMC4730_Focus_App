@@ -9,6 +9,9 @@ public class CreaturePartSlot
 
     public GameObject[] options;public GameObject defaultSphere;
 
+    // Same order as options. Leave an entry blank for "always available".
+    public string[] optionIds;
+
     [HideInInspector]
     public int currentIndex = 0;
 
@@ -79,15 +82,30 @@ public class CreatureCustomizer : MonoBehaviour
         if (slot.options == null || slot.options.Length == 0)
             return;
 
-        // Calculate the next option.
-        slot.currentIndex += direction;
+        //// Calculate the next option.
+        //slot.currentIndex += direction;
 
-        // Wrap around if we reach either end.
-        if (slot.currentIndex >= slot.options.Length)
-            slot.currentIndex = 0;
+        //// Wrap around if we reach either end.
+        //if (slot.currentIndex >= slot.options.Length)
+        //    slot.currentIndex = 0;
 
-        if (slot.currentIndex < 0)
-            slot.currentIndex = slot.options.Length - 1;
+        //if (slot.currentIndex < 0)
+        //    slot.currentIndex = slot.options.Length - 1;
+
+        int count = slot.options.Length;
+        int step = direction >= 0 ? 1 : -1;
+        int next = slot.currentIndex;
+
+        // Step in the given direction, skipping locked options.
+        for (int i = 0; i < count; i++)
+        {
+            next = (next + step + count) % count;
+
+            if (IsOptionUnlocked(slotIndex, next))
+                break;
+        }
+
+        slot.currentIndex = next;
 
         // Remove the previous body part.
         if (slot.currentInstance != null)
@@ -124,6 +142,16 @@ public class CreatureCustomizer : MonoBehaviour
             0,
             slot.options.Length - 1
         );
+
+        if (!IsOptionUnlocked(slotIndex, optionIndex))
+        {
+            // A locked option picked by the player is ignored. While loading,
+            // fall back to the first unlocked option instead.
+            if (!isInitializing)
+                return;
+
+            optionIndex = FirstUnlockedIndex(slotIndex);
+        }
 
         // Update the selected index.
         slot.currentIndex = optionIndex;
@@ -230,5 +258,28 @@ public class CreatureCustomizer : MonoBehaviour
         //            view.Show(CreatureSession.CurrentCreature);
         //    }
         //}
+    }
+    public bool IsOptionUnlocked(int slotIndex, int optionIndex)
+    {
+        CreaturePartSlot slot = partSlots[slotIndex];
+
+        if (slot.optionIds == null || optionIndex < 0 ||
+            optionIndex >= slot.optionIds.Length)
+            return true;
+
+        return PartUnlocks.IsUnlocked(slot.optionIds[optionIndex]);
+    }
+
+    private int FirstUnlockedIndex(int slotIndex)
+    {
+        CreaturePartSlot slot = partSlots[slotIndex];
+
+        for (int i = 0; i < slot.options.Length; i++)
+        {
+            if (IsOptionUnlocked(slotIndex, i))
+                return i;
+        }
+
+        return 0;
     }
 }
