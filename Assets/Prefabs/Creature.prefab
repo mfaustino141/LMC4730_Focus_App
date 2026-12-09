@@ -131,6 +131,7 @@ MonoBehaviour:
     options:
     - {fileID: 3492470506994366952, guid: 2a42aad56ad74f84f95d622c0be7c634, type: 3}
     - {fileID: 3011712466150519799, guid: 48be85ebfabdcb2449773982af19da68, type: 3}
+    - {fileID: 597625298992519304, guid: cc004d8d386641a4e9018c7a5cb379f8, type: 3}
     defaultSphere: {fileID: 0}
     currentIndex: 0
     currentInstance: {fileID: 0}

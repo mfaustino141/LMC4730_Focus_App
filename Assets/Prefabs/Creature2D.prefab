@@ -208,6 +208,7 @@ MonoBehaviour:
     options:
     - {fileID: 2107021883479773971, guid: 4bfe437e9f4e7d24f8938a097455cce9, type: 3}
     - {fileID: 7393099559363130193, guid: 15d10901385e9c8418a116de9cdd66de, type: 3}
+    - {fileID: 2107021883479773971, guid: 3ce7b8d422dc2764e86a63b6f6320eac, type: 3}
     currentInstance: {fileID: 0}
   - partName: Left Arm
     attachmentPoint: {fileID: 6795723403500732967}
