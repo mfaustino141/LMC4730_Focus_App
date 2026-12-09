@@ -202,11 +202,13 @@ MonoBehaviour:
     - {fileID: 7984994594675081230, guid: e93235e92281fe54fb231bc44642fdd0, type: 3}
     - {fileID: 1934282368291656246, guid: d057dc3c754460a438439746e8f66dfe, type: 3}
     - {fileID: 188367873089525902, guid: 13990f7923798b14193d54823cff4ae4, type: 3}
+    - {fileID: 6202858796017770553, guid: 9f49fe24b7064b041907d9277576afe5, type: 3}
     defaultSphere: {fileID: 0}
     optionIds:
     - 
     - 
     - Shinx_Tail
+    - 
     currentIndex: 0
     currentInstance: {fileID: 0}
   preview2D: {fileID: 0}
