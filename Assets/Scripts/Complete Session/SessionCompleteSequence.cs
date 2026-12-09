@@ -69,6 +69,9 @@ public class SessionCompleteSequence : MonoBehaviour
     private bool popupShown;
     private readonly List<GameObject> spawnedRows = new List<GameObject>();
 
+    // Rewards the player didn't already have. Only these are shown in the popup.
+    private readonly List<RewardPart> newRewards = new List<RewardPart>();
+
     private IEnumerator Start()
     {
         if (popupPanel != null)
@@ -92,9 +95,21 @@ public class SessionCompleteSequence : MonoBehaviour
         SpawnVisitor(chosen);
 
         // This creature has appeared, so its reward parts become available
-        // in the customizer.
+        // in the customizer. Work out which ones are new BEFORE unlocking them,
+        // so parts the player already had aren't shown again.
+        newRewards.Clear();
+
         foreach (RewardPart reward in chosen.GetRewards())
+        {
+            // A reward with no ID can't be tracked, so it always counts as new.
+            bool isNew = string.IsNullOrEmpty(reward.unlockId) ||
+                         !PartUnlocks.IsUnlocked(reward.unlockId);
+
+            if (isNew)
+                newRewards.Add(reward);
+
             PartUnlocks.Unlock(reward.unlockId);
+        }
 
         if (buttonDelay > 0f)
             yield return new WaitForSeconds(buttonDelay);
@@ -171,7 +186,8 @@ public class SessionCompleteSequence : MonoBehaviour
 
         popupShown = true;
 
-        List<RewardPart> rewards = chosen != null ? chosen.GetRewards() : null;
+        // Only parts the player didn't already have.
+        List<RewardPart> rewards = newRewards;
 
         if (rewards == null || rewards.Count == 0 ||
             popupPanel == null || contentParent == null)
