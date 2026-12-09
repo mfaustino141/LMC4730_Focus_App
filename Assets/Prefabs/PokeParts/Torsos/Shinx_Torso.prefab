@@ -66,10 +66,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 715945891331ae44eae15cd1045d4e48, type: 3}
       propertyPath: m_Name
-      value: Testing
+      value: Shinx_Torso
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 715945891331ae44eae15cd1045d4e48, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4858618198961223756}
   m_SourcePrefab: {fileID: 100100000, guid: 715945891331ae44eae15cd1045d4e48, type: 3}
+--- !u!1 &597625298992519304 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 715945891331ae44eae15cd1045d4e48, type: 3}
+  m_PrefabInstance: {fileID: 327171620075562457}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4858618198961223756
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 597625298992519304}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.1804905, y: 2.0404115, z: 1.968194}
+  m_Center: {x: 0.058100954, y: 0.12982722, z: 0.015903208}
