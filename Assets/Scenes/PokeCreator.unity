@@ -1570,6 +1570,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1570081601215775125, guid: 2a42aad56ad74f84f95d622c0be7c634, type: 3}
   m_PrefabInstance: {fileID: 370283448}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &395349292 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6641896827824821442, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
+  m_PrefabInstance: {fileID: 2346180417118756061}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &438239264
 GameObject:
   m_ObjectHideFlags: 0
@@ -2306,6 +2311,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CreatureCategoryButton
   customizationUI: {fileID: 682385389}
   categoryIndex: 4
+--- !u!136 &652273535
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395349292}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!224 &657166098 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6823412875587729744, guid: 977391e9deea341469d85a256f08745e, type: 3}
@@ -5838,6 +5866,14 @@ PrefabInstance:
       propertyPath: preview2D
       value: 
       objectReference: {fileID: 1213457107}
+    - target: {fileID: 4466799588616757228, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6298021661140225656, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -5868,7 +5904,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5145976273418138610, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1022977859}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6641896827824821442, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 652273535}
   m_SourcePrefab: {fileID: 100100000, guid: ba49dd849c5afc74a8af9d6fca3d7885, type: 3}
 --- !u!4 &2346180417118756062 stripped
 Transform:

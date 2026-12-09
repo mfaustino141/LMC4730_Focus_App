@@ -3,7 +3,22 @@ guid: 3e2a520742616494da32e340a10472f6
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BodySpc-material
+    second: {fileID: 2100000, guid: eee91640b44de5b4aa754d5034541456, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eye-material
+    second: {fileID: 2100000, guid: f26461fe5be685d4a852c68570ea4e47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mouth-material
+    second: {fileID: 2100000, guid: 8aaab42a21e4aa142aece8b78666e27f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
