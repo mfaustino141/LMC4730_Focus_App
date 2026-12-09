@@ -50,4 +50,14 @@ public static class CurrencyManager
 
     // ---------- Last session summary (for the results screen) ----------
     public static int LastSessionApricorns { get; set; }
+
+    // Resets all currency to its starting state.
+    public static void ResetAll()
+    {
+        PlayerPrefs.SetInt(ApricornKey, 0);
+        PlayerPrefs.Save();
+
+        SitrusBerries = 0;
+        LastSessionApricorns = 0;
+    }
 }

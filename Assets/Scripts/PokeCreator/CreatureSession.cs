@@ -16,6 +16,16 @@ public static class CreatureSession
     // Start with three available creatures.
     static CreatureSession()
     {
+        ResetAll();
+    }
+
+    // Restores the game's data to its starting state.
+    public static void ResetAll()
+    {
+        Creatures = new CreatureData[MaxSlots];
+        SelectedIndex = 0;
+
+        // Start with three available, unedited creatures.
         for (int i = 0; i < 3; i++)
         {
             Creatures[i] = new CreatureData

@@ -44,6 +44,10 @@ public class CreatureCustomizationUI : MonoBehaviour
         // Create a button for every available option.
         for (int i = 0; i < slot.options.Length; i++)
         {
+            // Don't show options the player hasn't unlocked yet.
+            if (!creatureCustomizer.IsOptionUnlocked(categoryIndex, i))
+                continue;
+
             int optionIndex = i;
 
             GameObject buttonObject = Instantiate(
