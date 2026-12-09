@@ -202,6 +202,7 @@ MonoBehaviour:
     options:
     - {fileID: 5184654475063094488, guid: b3fcae0f966dc9d4786efa7a1af8b41d, type: 3}
     - {fileID: 5065244176944680383, guid: 8b8b11ab568d89b41b804d55518cc219, type: 3}
+    - {fileID: 5184654475063094488, guid: 306c949baf3ba88429879ba380fa8e1c, type: 3}
     currentInstance: {fileID: 0}
   - partName: Torso
     attachmentPoint: {fileID: 1287095528857946963}

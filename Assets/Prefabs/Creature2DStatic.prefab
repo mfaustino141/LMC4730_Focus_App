@@ -8,9 +8,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 759280142634281625, guid: 977391e9deea341469d85a256f08745e, type: 3}
+      propertyPath: partSlots.Array.data[0].options.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 759280142634281625, guid: 977391e9deea341469d85a256f08745e, type: 3}
+      propertyPath: 'partSlots.Array.data[0].options.Array.data[2]'
+      value: 
+      objectReference: {fileID: 5184654475063094488, guid: 306c949baf3ba88429879ba380fa8e1c, type: 3}
     - target: {fileID: 4576307643705467278, guid: 977391e9deea341469d85a256f08745e, type: 3}
       propertyPath: m_Name
-      value: Creature2D Variant
+      value: Creature2DStatic
       objectReference: {fileID: 0}
     - target: {fileID: 5396681298545690738, guid: 977391e9deea341469d85a256f08745e, type: 3}
       propertyPath: m_Pivot.x
