@@ -22,17 +22,52 @@ public class SessionCompleteSequence : MonoBehaviour
     public Button rewardButton;            // pressing this opens the popup
     public float buttonDelay = 0f;         // seconds before the button appears
 
-    [Header("Part popup")]
+    [Header("Reward popup")]
     public GameObject popupPanel;
-    public RectTransform partHolder;
-    public TMP_Text partNameLabel;
+
+    [Tooltip("The ScrollRect inside the popup. Its Viewport should have a Mask or RectMask2D.")]
+    public ScrollRect scrollRect;
+
+    [Tooltip("The ScrollRect's Content object. Must be a child of the Viewport.")]
+    public RectTransform contentParent;
+
+    [Tooltip("If on, the script sets up Content as a single-column vertical list.")]
+    public bool autoConfigureContent = true;
+
+    [Header("Row layout (one part per row)")]
+    [Tooltip("Height of each row.")]
+    public float rowHeight = 160f;
+
+    [Tooltip("Width of the left area where the part image sits.")]
+    public float partAreaWidth = 160f;
+
+    [Tooltip("Gap between the image area and the label.")]
+    public float labelGap = 20f;
+
+    [Tooltip("Space between rows.")]
+    public float rowSpacing = 10f;
+
+    [Tooltip("Space around the whole list, in pixels.")]
+    public int padding = 20;
+
+    [Header("Part display")]
+    [Tooltip("Shrinks/enlarges each part so it fits its image area, then " +
+             "multiplies by Part Scale.")]
+    public bool fitPartToArea = true;
     public float partScale = 1f;
+
+    [Header("Label")]
+    [Tooltip("Optional. A TMP_Text to copy for each part's name label. " +
+             "If empty, a basic white label is created automatically.")]
+    public TMP_Text labelTemplate;
+    public float labelFontSize = 32f;
 
     [Header("After the popup")]
     public string nextSceneName = "MainScene";
 
     private WildCreatureEntry chosen;
     private bool popupShown;
+    private readonly List<GameObject> spawnedRows = new List<GameObject>();
 
     private IEnumerator Start()
     {
@@ -131,11 +166,10 @@ public class SessionCompleteSequence : MonoBehaviour
 
         popupShown = true;
 
-        //if (rewardButton != null)
-        //    rewardButton.gameObject.SetActive(false);
+        List<RewardPart> rewards = chosen != null ? chosen.GetRewards() : null;
 
-        if (chosen == null || chosen.rewardPartPrefab == null ||
-            popupPanel == null || partHolder == null)
+        if (rewards == null || rewards.Count == 0 ||
+            popupPanel == null || contentParent == null)
         {
             Continue();
             return;
@@ -143,24 +177,153 @@ public class SessionCompleteSequence : MonoBehaviour
 
         popupPanel.SetActive(true);
 
-        GameObject part = Instantiate(chosen.rewardPartPrefab, partHolder);
+        if (autoConfigureContent)
+            ConfigureContent();
+
+        ClearRows();
+
+        foreach (RewardPart reward in rewards)
+            AddRewardRow(reward);
+
+        // Let the layout calculate, then start scrolled to the top.
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(contentParent);
+
+        if (scrollRect != null)
+        {
+            scrollRect.vertical = true;
+            scrollRect.horizontal = false;
+            scrollRect.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    // Sets up Content as a single-column list that grows with the number of
+    // rows. The ScrollRect only scrolls once Content is taller than the Viewport.
+    private void ConfigureContent()
+    {
+        // Anchor Content to the top, stretched across the viewport width.
+        contentParent.anchorMin = new Vector2(0f, 1f);
+        contentParent.anchorMax = new Vector2(1f, 1f);
+        contentParent.pivot = new Vector2(0.5f, 1f);
+        contentParent.anchoredPosition = Vector2.zero;
+        contentParent.sizeDelta = new Vector2(0f, 0f);
+
+        // Remove a grid left over from the previous version, if any.
+        GridLayoutGroup oldGrid = contentParent.GetComponent<GridLayoutGroup>();
+        if (oldGrid != null)
+            Destroy(oldGrid);
+
+        VerticalLayoutGroup list = contentParent.GetComponent<VerticalLayoutGroup>();
+        if (list == null)
+            list = contentParent.gameObject.AddComponent<VerticalLayoutGroup>();
+
+        list.padding = new RectOffset(padding, padding, padding, padding);
+        list.spacing = rowSpacing;
+        list.childAlignment = TextAnchor.UpperLeft;
+        list.childControlWidth = true;
+        list.childControlHeight = true;
+        list.childForceExpandWidth = true;
+        list.childForceExpandHeight = false;
+
+        ContentSizeFitter fitter = contentParent.GetComponent<ContentSizeFitter>();
+        if (fitter == null)
+            fitter = contentParent.gameObject.AddComponent<ContentSizeFitter>();
+
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        if (scrollRect != null)
+        {
+            scrollRect.content = contentParent;
+            scrollRect.movementType = ScrollRect.MovementType.Clamped;
+        }
+    }
+
+    private void ClearRows()
+    {
+        foreach (GameObject row in spawnedRows)
+        {
+            if (row != null)
+                Destroy(row);
+        }
+
+        spawnedRows.Clear();
+    }
+
+    private void AddRewardRow(RewardPart reward)
+    {
+        // One row: part image on the left, name label on the right.
+        GameObject row = new GameObject("RewardRow", typeof(RectTransform));
+        row.transform.SetParent(contentParent, false);
+        spawnedRows.Add(row);
+
+        LayoutElement le = row.AddComponent<LayoutElement>();
+        le.minHeight = rowHeight;
+        le.preferredHeight = rowHeight;
+        le.flexibleWidth = 1f;
+
+        // The part, centered in the left image area.
+        GameObject part = Instantiate(reward.partPrefab, row.transform);
 
         RectTransform r = part.transform as RectTransform;
         if (r != null)
         {
-            r.anchorMin = new Vector2(0.5f, 0.5f);
-            r.anchorMax = new Vector2(0.5f, 0.5f);
-            r.anchoredPosition = Vector2.zero;
+            r.anchorMin = new Vector2(0f, 0.5f);
+            r.anchorMax = new Vector2(0f, 0.5f);
+            r.pivot = new Vector2(0.5f, 0.5f);
+            r.anchoredPosition = new Vector2(partAreaWidth * 0.5f, 0f);
         }
 
-        part.transform.localScale = Vector3.one * partScale;
+        float scale = partScale;
 
-        if (partNameLabel != null)
+        if (fitPartToArea && r != null)
         {
-            partNameLabel.text = string.IsNullOrEmpty(chosen.rewardPartName)
-                ? chosen.rewardPartPrefab.name
-                : chosen.rewardPartName;
+            Vector2 size = r.rect.size;
+            if (size.x > 0f && size.y > 0f)
+            {
+                float fit = Mathf.Min(partAreaWidth / size.x, rowHeight / size.y);
+                scale *= fit;
+            }
         }
+
+        part.transform.localScale = Vector3.one * scale;
+
+        // The name label fills the rest of the row, to the right of the part.
+        TMP_Text label = CreateLabel(row.transform);
+        label.text = string.IsNullOrEmpty(reward.partName)
+            ? reward.partPrefab.name
+            : reward.partName;
+    }
+
+    private TMP_Text CreateLabel(Transform parent)
+    {
+        TMP_Text label;
+
+        if (labelTemplate != null)
+        {
+            label = Instantiate(labelTemplate, parent);
+            label.gameObject.SetActive(true);
+        }
+        else
+        {
+            GameObject go = new GameObject("PartName", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            label = go.AddComponent<TextMeshProUGUI>();
+            label.fontSize = labelFontSize;
+            label.color = Color.white;
+            label.textWrappingMode = TextWrappingModes.Normal;
+        }
+
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+
+        RectTransform lr = label.rectTransform;
+        lr.anchorMin = new Vector2(0f, 0f);
+        lr.anchorMax = new Vector2(1f, 1f);
+        lr.pivot = new Vector2(0.5f, 0.5f);
+        lr.offsetMin = new Vector2(partAreaWidth + labelGap, 0f);
+        lr.offsetMax = Vector2.zero;
+
+        return label;
     }
 
     // Hook this to the popup's Continue button.
