@@ -215,30 +215,35 @@ MonoBehaviour:
     options:
     - {fileID: 6447005266747536166, guid: c37551c96e480484d925384539160ed9, type: 3}
     - {fileID: 2302072709372955238, guid: 9af89e05477a1b845bbc7d42438a75c7, type: 3}
+    - {fileID: 6447005266747536166, guid: fb313eeb6b0ec1742821d0798d57ff41, type: 3}
     currentInstance: {fileID: 0}
   - partName: Right Arm
     attachmentPoint: {fileID: 6823412875587729744}
     options:
     - {fileID: 1793787842056693596, guid: 5142f2308923a85419f19ac3df93e91f, type: 3}
     - {fileID: 8934605502514953448, guid: c756c5e5f5172dd4ba54ae15e3df763e, type: 3}
+    - {fileID: 6447005266747536166, guid: fb313eeb6b0ec1742821d0798d57ff41, type: 3}
     currentInstance: {fileID: 0}
   - partName: Left Leg
     attachmentPoint: {fileID: 6690343673653473034}
     options:
     - {fileID: 172530650137381340, guid: 6f47a3163387f8e45811cea1a9507374, type: 3}
     - {fileID: 8783268003309321869, guid: 95e2b92832f6c3748bf5e28d82322fd9, type: 3}
+    - {fileID: 6194017089966286802, guid: 35ccbc2d6fea359448cc65215748d2d2, type: 3}
     currentInstance: {fileID: 0}
   - partName: Right Leg
     attachmentPoint: {fileID: 6999248494240181693}
     options:
     - {fileID: 6194017089966286802, guid: e3393ea3c86f4924c9429eff8b78cce9, type: 3}
     - {fileID: 5661895749446422501, guid: 672da45f62e47744ba5907f55a649896, type: 3}
+    - {fileID: 6194017089966286802, guid: 35ccbc2d6fea359448cc65215748d2d2, type: 3}
     currentInstance: {fileID: 0}
   - partName: Tail
     attachmentPoint: {fileID: 3660398762044119270}
     options:
     - {fileID: 6242370322370239139, guid: d5afe3c09194f8843875fb8cbd82e166, type: 3}
     - {fileID: 2160423022402657538, guid: bf42b8f111a83b24596cac4a99a228d1, type: 3}
+    - {fileID: 6242370322370239139, guid: 6853898d01951744ebac9c541a550789, type: 3}
     currentInstance: {fileID: 0}
   defaultImage: {fileID: 2434000157758387782}
   buildFromSessionOnStart: 1
