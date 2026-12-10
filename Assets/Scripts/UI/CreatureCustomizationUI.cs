@@ -18,6 +18,17 @@ public class CreatureCustomizationUI : MonoBehaviour
     };
 
     private int selectedCategory = -1;
+    private System.Collections.IEnumerator Start()
+    {
+        // Wait one frame so the creature and UI layout finish setting up.
+        yield return null;
+
+        // Don't override a category the player has already picked.
+        if (selectedCategory < 0)
+        {
+            ShowCategory(0); // 0 = Head
+        }
+    }
 
     // Called when a category button is clicked.
     public void ShowCategory(int categoryIndex)
