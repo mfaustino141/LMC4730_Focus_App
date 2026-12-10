@@ -2418,7 +2418,6 @@ GameObject:
   - component: {fileID: 1760466419}
   - component: {fileID: 1760466418}
   - component: {fileID: 1760466417}
-  - component: {fileID: 1760466420}
   m_Layer: 5
   m_Name: FastForwardButton
   m_TagString: Untagged
@@ -2540,18 +2539,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760466415}
   m_CullTransparentMesh: 1
---- !u!114 &1760466420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1760466415}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3cbfa535ef576748bbb8de6648a24e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DebugOnly
 --- !u!1 &1780685943
 GameObject:
   m_ObjectHideFlags: 0
