@@ -499,6 +499,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5396681298545690738, guid: 977391e9deea341469d85a256f08745e, type: 3}
   m_PrefabInstance: {fileID: 159991108}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &159991110 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 759280142634281625, guid: 977391e9deea341469d85a256f08745e, type: 3}
+  m_PrefabInstance: {fileID: 159991108}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6fd05f00a8d296458baee32e19a18e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureCustomizer2D
 --- !u!4 &180310397 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 709008226446246452, guid: 13990f7923798b14193d54823cff4ae4, type: 3}
@@ -2452,6 +2463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreatureCustomizationUI
   creatureCustomizer: {fileID: 1326624186}
+  creatureCustomizer2D: {fileID: 159991110}
   optionsGrid: {fileID: 2142182343}
   optionButtonPrefab: {fileID: 7490291525677494671, guid: 3961a7826cd2d6b47817b5a2d63875d6, type: 3}
   categoryNames:
