@@ -30,7 +30,7 @@ public static class CreatureSession
         {
             Creatures[i] = new CreatureData
             {
-                creatureName = "Creature " + (i + 1)
+                creatureName = "Ditto " + (i + 1)
             };
         }
     }

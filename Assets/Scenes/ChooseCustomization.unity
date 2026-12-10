@@ -278,8 +278,8 @@ RectTransform:
   m_GameObject: {fileID: 56075887}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 16429819}
   - {fileID: 2020086241}
@@ -289,7 +289,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.4639934}
   m_AnchorMax: {x: 0.5, y: 0.4639934}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 196.24, y: 279.9}
+  m_SizeDelta: {x: 249.5, y: 404.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &56075889
 MonoBehaviour:
@@ -363,8 +363,8 @@ RectTransform:
   - {fileID: 930934141}
   m_Father: {fileID: 1583870593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.7526219, y: 0.8638569}
-  m_AnchorMax: {x: 0.7526219, y: 0.8638569}
+  m_AnchorMin: {x: 0.8267049, y: 0.9055457}
+  m_AnchorMax: {x: 0.8267049, y: 0.9055457}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 113.6, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -871,7 +871,7 @@ RectTransform:
   m_GameObject: {fileID: 641002682}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.19, y: 0.19, z: 0.19}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1058106563}
@@ -1179,12 +1179,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 405, y: 720}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1342,8 +1342,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 56075888}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.6448882}
-  m_AnchorMax: {x: 0.5, y: 0.6448882}
+  m_AnchorMin: {x: 0.5, y: 0.69590634}
+  m_AnchorMax: {x: 0.5, y: 0.69590634}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1367,7 +1367,7 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 50, y: 50}
+  m_CellSize: {x: 75, y: 75}
   m_Spacing: {x: 5, y: 5}
   m_Constraint: 1
   m_ConstraintCount: 3
@@ -1422,7 +1422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreaturePreviewView
   creaturePrefab: {fileID: 7307228428077365836, guid: 94ec62f1cfdf3b640891c8c2b7727f04, type: 3}
-  previewScale: 1.3
+  previewScale: 1.6
   showCurrentOnStart: 0
 --- !u!222 &1369366715
 CanvasRenderer:
@@ -1631,12 +1631,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 405, y: 720}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1943,8 +1943,8 @@ RectTransform:
   - {fileID: 1547538434}
   m_Father: {fileID: 1583870593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.7526219, y: 0.9396603}
-  m_AnchorMax: {x: 0.7526219, y: 0.9396603}
+  m_AnchorMin: {x: 0.8267049, y: 0.96311045}
+  m_AnchorMax: {x: 0.8267049, y: 0.96311045}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 113.6, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
